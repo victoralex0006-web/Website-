@@ -66,7 +66,19 @@
   </div>
   <script>
     const healthStatus=document.querySelector('#healthStatus'),healthText=healthStatus.querySelector('span:last-child'),healthDetail=document.querySelector('#healthDetail'),serverIdentity=document.querySelector('#serverIdentity'),checkedAt=document.querySelector('#checkedAt'),refreshButton=document.querySelector('#refreshButton');
-    async function getText(path){const response=await fetch(path,{cache:'no-store',headers:{Accept:'text/plain'}});if(!response.ok)throw new Error(`HTTP ${response.status}`);return (await response.text()).trim()}
+    async function getText(path) {
+      const response = await fetch(path, {
+        cache: 'no-store',
+        headers: { Accept: 'text/plain' }
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const contentType = response.headers.get('content-type') || '';
+      const body = (await response.text()).trim();
+      if (/html/i.test(contentType) || body.startsWith('<')) {
+        throw new Error(`${path} returned a web page instead of status data.`);
+      }
+      return body;
+    }
     async function refreshStatus(){refreshButton.disabled=true;healthStatus.className='status';healthText.textContent='Checking';healthDetail.textContent='Contacting the health endpoint…';serverIdentity.textContent='Loading /server-id…';const [health,identity]=await Promise.allSettled([getText('/health'),getText('/server-id')]);if(health.status==='fulfilled'){healthStatus.className='status online';healthText.textContent='Online';healthDetail.textContent=health.value||'Health endpoint responded successfully.'}else{healthStatus.className='status offline';healthText.textContent='Unavailable';healthDetail.textContent=`Health check failed: ${health.reason.message}`}serverIdentity.textContent=identity.status==='fulfilled'?(identity.value||'Server did not return an identity.'):`Unable to read server identity: ${identity.reason.message}`;checkedAt.textContent=`Checked ${new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})}`;refreshButton.disabled=false}
     refreshButton.addEventListener('click',refreshStatus);refreshStatus();
   </script>
