@@ -1,157 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Cloud Infrastructure Dashboard</title>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #0f172a;
-            color: #f8fafc;
-        }
-
-        header {
-            background: #1e293b;
-            padding: 25px;
-            border-bottom: 2px solid #38bdf8;
-        }
-
-        header h2 {
-            margin: 0;
-            color: #38bdf8;
-        }
-
-        main {
-            max-width: 1100px;
-            margin: auto;
-            padding: 35px 20px;
-        }
-
-        h1 {
-            font-size: 36px;
-        }
-
-        .description {
-            color: #94a3b8;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-top: 35px;
-        }
-
-        .card {
-            background: #1e293b;
-            padding: 25px;
-            border: 1px solid #334155;
-            border-radius: 12px;
-        }
-
-        .card h3 {
-            color: #94a3b8;
-        }
-
-        .value {
-            font-size: 25px;
-            font-weight: bold;
-            color: #38bdf8;
-        }
-
-        .online {
-            color: #22c55e;
-        }
-
-        footer {
-            color: #64748b;
-            margin-top: 50px;
-            text-align: center;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>CloudOps Infrastructure</title>
+  <style>
+    :root{color-scheme:dark;--bg:#050a13;--panel:rgba(13,25,43,.72);--line:rgba(148,163,184,.16);--text:#f8fafc;--muted:#94a3b8;--cyan:#22d3ee;--violet:#8b5cf6;--green:#34d399;--red:#fb7185;--shadow:0 24px 70px rgba(0,0,0,.34)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 15% 15%,rgba(34,211,238,.14),transparent 31%),radial-gradient(circle at 85% 18%,rgba(139,92,246,.16),transparent 32%),linear-gradient(145deg,#050a13 0%,#081324 55%,#050914 100%)}
+    body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.22;background-image:linear-gradient(rgba(148,163,184,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.08) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 72%)}
+    a{color:inherit;text-decoration:none}.shell{width:min(1180px,calc(100% - 40px));margin:auto}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.02em}.logo{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 0 30px rgba(34,211,238,.25)}.logo svg{width:22px}.nav-links{display:flex;gap:26px;color:#cbd5e1;font-size:14px}.nav-links a:hover{color:white}
+    main{padding:78px 0 60px}.hero{display:grid;grid-template-columns:1.18fr .82fr;gap:56px;align-items:center;min-height:480px}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid rgba(34,211,238,.22);border-radius:999px;background:rgba(34,211,238,.06);color:#a5f3fc;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan);animation:pulse 2s infinite}
+    h1{max-width:760px;margin:22px 0 18px;font-size:clamp(48px,7vw,82px);line-height:.98;letter-spacing:-.06em}.gradient{background:linear-gradient(90deg,#fff 8%,#67e8f9 54%,#a78bfa);background-clip:text;color:transparent}.lead{max-width:650px;margin:0;color:#aebbd0;font-size:clamp(17px,2vw,20px)}.actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:31px}.button{display:inline-flex;align-items:center;gap:9px;padding:12px 17px;border-radius:12px;border:1px solid var(--line);font-weight:750;font-size:14px;transition:.25s}.button.primary{color:#04101a;background:linear-gradient(135deg,#67e8f9,#a5b4fc);border:0}.button:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.22)}
+    .visual{position:relative;padding:28px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(15,30,50,.88),rgba(8,17,31,.65));box-shadow:var(--shadow);backdrop-filter:blur(18px);animation:float 6s ease-in-out infinite}.visual:before{content:"";position:absolute;inset:-1px;border-radius:28px;padding:1px;background:linear-gradient(135deg,rgba(34,211,238,.5),transparent 43%,rgba(139,92,246,.45));mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}.window-top{display:flex;gap:7px;margin-bottom:28px}.window-top i{width:8px;height:8px;border-radius:50%;background:#334155}.flow{display:grid;gap:16px}.node{display:flex;align-items:center;gap:14px;padding:15px;border:1px solid var(--line);border-radius:15px;background:rgba(15,23,42,.7)}.node-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:11px;background:rgba(34,211,238,.1);color:#67e8f9}.node strong{display:block;font-size:14px}.node small{color:var(--muted)}.connector{height:22px;width:2px;margin:-16px 0 -16px 34px;background:linear-gradient(var(--cyan),var(--violet));position:relative}.connector:after{content:"";position:absolute;left:-3px;width:8px;height:8px;border-radius:50%;background:#67e8f9;animation:travel 2s linear infinite}
+    .section{padding:74px 0}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:26px}.kicker{color:#67e8f9;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.section h2{margin:7px 0 0;font-size:clamp(30px,4vw,46px);letter-spacing:-.04em}.section-heading p{max-width:480px;color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{position:relative;padding:24px;border:1px solid var(--line);border-radius:19px;background:var(--panel);box-shadow:0 16px 44px rgba(0,0,0,.18);backdrop-filter:blur(14px);transition:.3s}.card:hover{transform:translateY(-5px);border-color:rgba(103,232,249,.3)}.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:27px}.card-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,rgba(34,211,238,.13),rgba(139,92,246,.13));color:#a5f3fc}.status{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;font-weight:700}.dot{width:8px;height:8px;border-radius:50%;background:#64748b}.status.online{color:#a7f3d0}.status.online .dot{background:var(--green);box-shadow:0 0 12px var(--green)}.status.offline{color:#fecdd3}.status.offline .dot{background:var(--red)}.card h3{margin:0 0 5px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px}.meta{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:17px;border-top:1px solid var(--line);color:#cbd5e1;font:12px ui-monospace,SFMono-Regular,Menlo,monospace}.wide{grid-column:span 3;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}.identity{font:700 14px ui-monospace,SFMono-Regular,Menlo,monospace;color:#c4b5fd;overflow-wrap:anywhere}.refresh{cursor:pointer;background:transparent;color:#cbd5e1}.refresh:disabled{opacity:.55;cursor:wait}
+    footer{display:flex;justify-content:space-between;gap:20px;padding:28px 0 42px;border-top:1px solid var(--line);color:#64748b;font-size:13px}.reveal{opacity:0;transform:translateY(18px);animation:reveal .75s ease forwards}.hero .reveal:nth-child(2){animation-delay:.14s}.cards .card:nth-child(2){animation-delay:.08s}.cards .card:nth-child(3){animation-delay:.16s}.cards .card:nth-child(4){animation-delay:.24s}
+    @keyframes reveal{to{opacity:1;transform:none}}@keyframes pulse{50%{opacity:.4;transform:scale(.75)}}@keyframes float{50%{transform:translateY(-8px)}}@keyframes travel{from{top:0}to{top:15px}}
+    @media(max-width:860px){.hero{grid-template-columns:1fr;gap:42px}.visual{max-width:560px}.cards{grid-template-columns:1fr 1fr}.wide{grid-column:span 2}.section-heading{align-items:start;flex-direction:column}.nav-links{display:none}}
+    @media(max-width:590px){.shell{width:min(100% - 26px,1180px)}main{padding-top:48px}.hero{min-height:auto}h1{font-size:48px}.visual{padding:20px}.cards{grid-template-columns:1fr}.wide{grid-column:span 1;grid-template-columns:1fr}.actions .button{width:100%;justify-content:center}footer{flex-direction:column}.section{padding:56px 0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
 </head>
 <body>
-
-<header>
-    <h2>CloudOps Infrastructure</h2>
-</header>
-
-<main>
-    <h1>Cloud Infrastructure Dashboard</h1>
-
-    <p class="description">
-        Automated GitHub deployment and virtual machine
-        autoscaling project.
-    </p>
-
-    <div class="grid">
-
-        <div class="card">
-            <h3>Web Server</h3>
-            <div class="value online">Reachable</div>
+  <div class="shell">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l4-4 4 4 8-8"/><path d="M14 9h6v6"/></svg></span>CloudOps</a>
+      <div class="nav-links"><a href="#infrastructure">Infrastructure</a><a href="#status">Live status</a></div>
+    </nav>
+    <main id="top">
+      <section class="hero">
+        <div class="reveal">
+          <span class="eyebrow"><i></i> Infrastructure dashboard</span>
+          <h1>Built to stay <span class="gradient">available.</span></h1>
+          <p class="lead">A resilient, automatically synchronized web platform backed by Nginx load balancing and demand-based virtual machine scaling.</p>
+          <div class="actions"><a class="button primary" href="#status">View live status <span aria-hidden="true">→</span></a><a class="button" href="#infrastructure">Explore architecture</a></div>
         </div>
-
-        <div class="card">
-            <h3>Website Version</h3>
-            <div class="value">1.0</div>
+        <div class="visual reveal" aria-label="Infrastructure traffic flow">
+          <div class="window-top"><i></i><i></i><i></i></div>
+          <div class="flow">
+            <div class="node"><span class="node-icon">◎</span><div><strong>Client traffic</strong><small>Incoming HTTP requests</small></div></div><span class="connector"></span>
+            <div class="node"><span class="node-icon">⇄</span><div><strong>Nginx load balancer</strong><small>Traffic distribution</small></div></div><span class="connector"></span>
+            <div class="node"><span class="node-icon">◇</span><div><strong>Elastic web tier</strong><small>Primary + on-demand secondary</small></div></div>
+          </div>
         </div>
-
-        <div class="card">
-            <h3>Source Code</h3>
-            <div class="value">GitHub</div>
+      </section>
+      <section class="section" id="infrastructure">
+        <div class="section-heading"><div><span class="kicker">Architecture</span><h2>Simple. Resilient. Automated.</h2></div><p>Every component has a clear role, from source synchronization to traffic distribution and automatic capacity changes.</p></div>
+        <div class="cards">
+          <article class="card reveal"><div class="card-top"><span class="card-icon">⌘</span><span class="status"><span class="dot"></span>Source</span></div><h3>GitHub repository</h3><p>The central source of truth for the website, synchronized to the web tier.</p><div class="meta"><span>Website-</span><span>main</span></div></article>
+          <article class="card reveal"><div class="card-top"><span class="card-icon">⇄</span><span class="status"><span class="dot"></span>Gateway</span></div><h3>Nginx load balancer</h3><p>Routes incoming requests across the currently available web servers.</p><div class="meta"><span>HTTP</span><span>:34205</span></div></article>
+          <article class="card reveal"><div class="card-top"><span class="card-icon">↗</span><span class="status"><span class="dot"></span>Elastic</span></div><h3>Automatic scaling</h3><p>Adds or removes secondary capacity in response to real infrastructure demand.</p><div class="meta"><span>Scale out</span><span>Scale in</span></div></article>
         </div>
-
-        <div class="card">
-            <h3>Server Technology</h3>
-            <div class="value">Nginx</div>
+      </section>
+      <section class="section" id="status">
+        <div class="section-heading"><div><span class="kicker">Live endpoint</span><h2>Current service status</h2></div><p>Status below comes directly from this server’s real <code>/health</code> and <code>/server-id</code> endpoints.</p></div>
+        <div class="cards">
+          <article class="card wide reveal"><div><div class="card-top"><span class="card-icon">✓</span><span class="status" id="healthStatus"><span class="dot"></span><span>Checking</span></span></div><h3>Web service</h3><p id="healthDetail">Contacting the health endpoint…</p></div><button class="button refresh" id="refreshButton" type="button">Refresh status</button></article>
+          <article class="card wide reveal"><div><div class="card-top"><span class="card-icon">▣</span><span class="status"><span class="dot"></span>Responding instance</span></div><h3>Server identity</h3><p class="identity" id="serverIdentity">Loading /server-id…</p></div><span class="meta" id="checkedAt">Not checked yet</span></article>
         </div>
-
-        <div class="card">
-            <h3>Deployment</h3>
-            <div class="value">Automated</div>
-        </div>
-
-        <div class="card">
-            <h3>Server Instance</h3>
-            <div class="value" id="server">Loading...</div>
-        </div>
-
-    </div>
-
-    <footer>
-        Cloud Computing | DevOps Infrastructure Project
-    </footer>
-</main>
-
-<script>
-    async function getServer() {
-        try {
-            const response = await fetch('/server-id', {
-                cache: 'no-store'
-            });
-
-            if (!response.ok) {
-                throw new Error('Server ID unavailable');
-            }
-
-            document.getElementById('server').textContent =
-                await response.text();
-
-        } catch (error) {
-            document.getElementById('server').textContent =
-                'Unavailable';
-        }
-    }
-
-    getServer();
-    setInterval(getServer, 3000);
-</script>
-
+      </section>
+    </main>
+    <footer><span>CloudOps Infrastructure</span><span>Live data only — no simulated metrics</span></footer>
+  </div>
+  <script>
+    const healthStatus=document.querySelector('#healthStatus'),healthText=healthStatus.querySelector('span:last-child'),healthDetail=document.querySelector('#healthDetail'),serverIdentity=document.querySelector('#serverIdentity'),checkedAt=document.querySelector('#checkedAt'),refreshButton=document.querySelector('#refreshButton');
+    async function getText(path){const response=await fetch(path,{cache:'no-store',headers:{Accept:'text/plain'}});if(!response.ok)throw new Error(`HTTP ${response.status}`);return (await response.text()).trim()}
+    async function refreshStatus(){refreshButton.disabled=true;healthStatus.className='status';healthText.textContent='Checking';healthDetail.textContent='Contacting the health endpoint…';serverIdentity.textContent='Loading /server-id…';const [health,identity]=await Promise.allSettled([getText('/health'),getText('/server-id')]);if(health.status==='fulfilled'){healthStatus.className='status online';healthText.textContent='Online';healthDetail.textContent=health.value||'Health endpoint responded successfully.'}else{healthStatus.className='status offline';healthText.textContent='Unavailable';healthDetail.textContent=`Health check failed: ${health.reason.message}`}serverIdentity.textContent=identity.status==='fulfilled'?(identity.value||'Server did not return an identity.'):`Unable to read server identity: ${identity.reason.message}`;checkedAt.textContent=`Checked ${new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})}`;refreshButton.disabled=false}
+    refreshButton.addEventListener('click',refreshStatus);refreshStatus();
+  </script>
 </body>
 </html>
